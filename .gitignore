@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+.vscode/
+*.db
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
