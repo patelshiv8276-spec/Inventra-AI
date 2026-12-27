@@ -1,3 +1,20 @@
+## Live Deployment
+
+- [Live Application](https://inventra-ai-green.vercel.app/)
+- [Backend API](https://inventra-ai-backend.onrender.com/)
+- [API Documentation](https://inventra-ai-backend.onrender.com/docs)
+
+### Deployment Architecture
+
+- Frontend: Vercel
+- Backend: Render
+- Database: Neon PostgreSQL
+- Machine Learning: Scikit-learn Random Forest
+
+The application uses synthetic demonstration data.
+Authentication is required to access inventory management features.
+Free-tier hosting may experience cold-start delays.
+
 # Inventra AI — Smart Inventory Management System
 
 Inventra AI is a full-stack inventory management application that integrates machine learning demand forecasting, inventory tracking, sales analytics, and role-based access control into a centralized business management platform.
