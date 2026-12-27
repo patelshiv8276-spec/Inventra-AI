@@ -21,6 +21,7 @@ Inventra AI is a full-stack inventory management application that integrates mac
 
 ## Project Overview
 
+
 Traditional inventory management systems primarily track existing stock. Inventra AI extends this functionality by using machine learning to forecast future product demand, identify potential stock shortages, and generate restocking recommendations.
 
 The application demonstrates the integration of software engineering, database management, machine learning, and interactive data visualization.
