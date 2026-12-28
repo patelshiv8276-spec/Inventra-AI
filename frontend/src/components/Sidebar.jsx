@@ -56,7 +56,8 @@ const menuItems = [
     name: "Reports",
     path: "/reports",
     icon: BarChart3,
-    adminOnly: true
+    adminOnly: true,
+    demoAllowed: true
   },
 
   {
@@ -149,7 +150,9 @@ export default function Sidebar() {
       <nav className="sidebar-navigation">
 
         {menuItems.filter(item =>
-          !item.adminOnly || user?.role === "admin"
+          !item.adminOnly ||
+          user?.role === "admin" ||
+          (user?.role === "demo" && item.demoAllowed)
         ).map(item => {
 
             const Icon = item.icon;
@@ -192,11 +195,15 @@ export default function Sidebar() {
           <div className="sidebar-user-info">
 
             <strong>
-              {user?.username || "User"}
+              {user?.role === "demo"
+                ? "Demo Visitor"
+                : user?.username || "User"}
             </strong>
 
             <span>
-              {user?.role || "Staff"}
+              {user?.role === "demo"
+                ? "Sandbox Mode"
+                : user?.role || "Staff"}
             </span>
 
           </div>

@@ -31,9 +31,12 @@ import {
 } from "recharts";
 
 import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
 
 export default function Forecast() {
+
+  const { isDemo } = useAuth();
 
   const [products, setProducts] = useState([]);
   const [modelInfo, setModelInfo] = useState(null);
@@ -271,9 +274,9 @@ export default function Forecast() {
           <h2>Intelligent Inventory Forecasting</h2>
 
           <p>
-            Generate product-specific demand
-            forecasts using our trained
-            Random Forest model.
+            {isDemo
+              ? "Explore precomputed demand predictions from our trained Random Forest model with dynamic sandbox inventory recommendations."
+              : "Generate product-specific demand forecasts using our trained Random Forest model."}
           </p>
         </div>
 
@@ -286,7 +289,11 @@ export default function Forecast() {
 
         <div>
 
-          <strong>Demonstration Mode</strong>
+          <strong>
+            {isDemo
+              ? "Interactive Sandbox Forecast"
+              : "Demonstration Mode"}
+          </strong>
 
           <p>
             Forecasts use synthetic historical
@@ -807,7 +814,11 @@ export default function Forecast() {
 
           <p>
             {generating
-              ? "The model is processing historical sales."
+              ? (
+                  isDemo
+                    ? "Calculating sandbox inventory recommendations."
+                    : "The model is processing historical sales."
+                )
               : "Select a supported product and forecast period to get started."}
           </p>
 
