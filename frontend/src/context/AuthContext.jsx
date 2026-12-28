@@ -8,6 +8,15 @@ import {
 
 import api from "../services/api";
 
+import { demoUser } from "../demo/demoData";
+
+import {
+  isDemoMode,
+  startDemo,
+  stopDemo,
+  resetDemoData
+} from "../demo/demoStorage";
+
 
 const AuthContext = createContext(null);
 
@@ -23,7 +32,9 @@ export function AuthProvider({ children }) {
 
     function handleUnauthorized() {
 
-      setUser(null);
+      if (!isDemoMode()) {
+        setUser(null);
+      }
 
     }
 
@@ -34,6 +45,22 @@ export function AuthProvider({ children }) {
 
 
     async function initializeAuth() {
+
+      // Restore an existing demo session
+      if (isDemoMode()) {
+
+        sessionStorage.removeItem(
+          "inventra_access_token"
+        );
+
+        setUser({ ...demoUser });
+
+        setLoading(false);
+
+        return;
+
+      }
+
 
       const token = sessionStorage.getItem(
         "inventra_access_token"
@@ -86,7 +113,17 @@ export function AuthProvider({ children }) {
   }, []);
 
 
+  // Regular administrator or staff login
   async function login(username, password) {
+
+    stopDemo();
+
+    sessionStorage.removeItem(
+      "inventra_access_token"
+    );
+
+    setUser(null);
+
 
     const formData = new URLSearchParams();
 
@@ -147,7 +184,53 @@ export function AuthProvider({ children }) {
   }
 
 
+  // Start an independent sandbox session
+  function loginDemo() {
+
+    sessionStorage.removeItem(
+      "inventra_access_token"
+    );
+
+    setUser(null);
+
+    startDemo();
+
+    const visitor = { ...demoUser };
+
+    setUser(visitor);
+
+    return visitor;
+
+  }
+
+
+  // Reset temporary demo inventory
+  function resetDemo() {
+
+    if (!isDemoMode()) {
+
+      throw new Error(
+        "Demo mode is not active."
+      );
+
+    }
+
+    resetDemoData();
+
+    window.location.reload();
+
+  }
+
+
   async function register(userData) {
+
+    if (isDemoMode()) {
+
+      throw new Error(
+        "Registration is unavailable in demo mode."
+      );
+
+    }
 
     const response = await api.post(
 
@@ -168,6 +251,8 @@ export function AuthProvider({ children }) {
       "inventra_access_token"
     );
 
+    stopDemo();
+
     setUser(null);
 
   }
@@ -180,8 +265,11 @@ export function AuthProvider({ children }) {
         user,
         loading,
         login,
+        loginDemo,
+        resetDemo,
         register,
         logout,
+        isDemo: user?.role === "demo",
         isAuthenticated: Boolean(user)
       }}
     >

@@ -26,6 +26,9 @@ export default function Products() {
   const { user } = useAuth();
 
   const isAdmin = user?.role === "admin";
+  const isDemo = user?.role === "demo";
+
+  const canManageProducts = isAdmin || isDemo;
 
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -106,7 +109,11 @@ setForm({
           }
         );
 
-        setSuccess("Stock updated successfully.");
+        setSuccess(
+          isDemo
+            ? "Demo stock updated. Changes are temporary."
+            : "Stock updated successfully."
+        );
       } else {
         await api.post("/products", {
           name: form.name.trim(),
@@ -117,7 +124,11 @@ setForm({
           reorder_level: Number(form.reorder_level),
         });
 
-        setSuccess("Product added successfully.");
+        setSuccess(
+          isDemo
+            ? "Demo product added. Changes are temporary."
+            : "Product added successfully."
+        );
       }
 
       setShowModal(false);
@@ -147,7 +158,11 @@ setForm({
 
     try {
       await api.delete(`/products/${product.id}`);
-      setSuccess("Product archived successfully.");
+      setSuccess(
+        isDemo
+          ? "Demo product archived. Changes are temporary."
+          : "Product archived successfully."
+      );
       await loadProducts();
     } catch {
       setError("Unable to archive product.");
@@ -195,7 +210,7 @@ setForm({
           <p>Manage and monitor your product inventory.</p>
         </div>
 
-        {isAdmin && (
+        {canManageProducts && (
           <button className="primary-button" onClick={openAddModal}>
             <Plus size={18} />
             Add Product
@@ -294,14 +309,16 @@ setForm({
                         <Pencil size={16} />
                       </button>
 
-                      <button
-                        className="icon-button delete-button"
-                        title="Archive product"
-                        aria-label={`Archive ${product.name}`}
-                        onClick={() => archiveProduct(product)}
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                      {canManageProducts && (
+                        <button
+                          className="icon-button delete-button"
+                          title="Archive product"
+                          aria-label={`Archive ${product.name}`}
+                          onClick={() => archiveProduct(product)}
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

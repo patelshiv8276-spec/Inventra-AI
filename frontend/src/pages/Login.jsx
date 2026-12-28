@@ -9,7 +9,9 @@ import {
 import {
   Eye,
   EyeOff,
-  LogIn
+  LogIn,
+  PlayCircle,
+  ShieldCheck
 } from "lucide-react";
 
 import AuthLayout from "../components/AuthLayout";
@@ -19,7 +21,12 @@ import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
 
-  const { login, user, loading } = useAuth();
+  const {
+    login,
+    loginDemo,
+    user,
+    loading
+  } = useAuth();
 
   const navigate = useNavigate();
 
@@ -62,6 +69,33 @@ export default function Login() {
 
           : "Unable to sign in. Please try again."
 
+      );
+
+    } finally {
+
+      setSubmitting(false);
+
+    }
+
+  }
+
+
+  function handleDemoLogin() {
+
+    setError("");
+
+    setSubmitting(true);
+
+    try {
+
+      loginDemo();
+
+      navigate("/", { replace: true });
+
+    } catch {
+
+      setError(
+        "Unable to start demo mode. Please try again."
       );
 
     } finally {
@@ -202,6 +236,40 @@ export default function Login() {
         </button>
 
       </form>
+
+
+      {/* Interactive demo access */}
+
+      <div className="demo-divider">
+        <span>or</span>
+      </div>
+
+
+      <button
+        className="demo-login-button"
+        type="button"
+        onClick={handleDemoLogin}
+        disabled={submitting}
+      >
+
+        <PlayCircle size={20} />
+
+        Try Live Demo
+
+      </button>
+
+
+      <div className="demo-login-info">
+
+        <ShieldCheck size={17} />
+
+        <p>
+          No account required. Explore all supported
+          demo features using temporary inventory data.
+          Your changes will not affect the live database.
+        </p>
+
+      </div>
 
 
       <p className="auth-switch">

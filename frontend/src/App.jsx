@@ -23,6 +23,8 @@ import Login from "./pages/Login";
 import "./App.css";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
+import DemoAllowedRoute from "./components/DemoAllowedRoute";
+import DemoBanner from "./components/DemoBanner";
 import Users from "./pages/Users";
 import Transactions from "./pages/Transactions";
 import ActivityLogs from "./pages/ActivityLogs";
@@ -36,6 +38,8 @@ function DashboardLayout() {
       <Sidebar />
 
       <main className="main-content">
+
+        <DemoBanner />
 
         <Routes>
 
@@ -64,9 +68,9 @@ function DashboardLayout() {
           <Route
             path="/reports"
             element={
-              <AdminRoute>
+              <DemoAllowedRoute>
                 <Reports />
-              </AdminRoute>
+              </DemoAllowedRoute>
             }
           />
 
